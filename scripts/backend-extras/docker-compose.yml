@@ -1,0 +1,41 @@
+# Self-hosted stack: backend + PostgreSQL (+ optional coturn TURN server, profile "turn").
+# Put TLS in front of the backend (reverse proxy such as Caddy/nginx): the Android app only accepts https.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: talki
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U talki -d app_db"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://talki:${POSTGRES_PASSWORD}@db:5432/app_db
+      STUN_URLS: ${STUN_URLS:-}
+      TURN_URLS: ${TURN_URLS:-}
+      TURN_SECRET: ${TURN_SECRET:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://appassets.androidplatform.net}
+    ports:
+      - "3000:3000"
+
+  coturn:
+    profiles: ["turn"]
+    image: coturn/coturn:latest
+    network_mode: host
+    command: >
+      -n --log-file=stdout --realm=${TURN_REALM:?set TURN_REALM}
+      --use-auth-secret --static-auth-secret=${TURN_SECRET:?set TURN_SECRET}
+      --fingerprint --no-cli --no-tls --no-dtls --min-port=49160 --max-port=49200
+
+volumes:
+  dbdata:

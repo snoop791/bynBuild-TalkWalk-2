@@ -1,0 +1,244 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.talkiwalki.hybrid.debug"
+4    android:versionCode="1"
+5    android:versionName="0.1.0-debug" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Online mode -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:6:5-67
+12-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:6:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:7:5-79
+13-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:7:22-76
+14
+15    <!-- Microphone / audio -->
+16    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+16-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:10:5-71
+16-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:10:22-68
+17    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+17-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:11:5-80
+17-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:11:22-77
+18
+19    <!-- Bluetooth Classic (legacy permissions up to Android 11, new runtime permissions on Android 12+) -->
+20    <uses-permission
+20-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:14:5-95
+21        android:name="android.permission.BLUETOOTH"
+21-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:14:22-65
+22        android:maxSdkVersion="30" />
+22-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:14:66-92
+23    <uses-permission
+23-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:15:5-101
+24        android:name="android.permission.BLUETOOTH_ADMIN"
+24-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:15:22-71
+25        android:maxSdkVersion="30" />
+25-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:15:72-98
+26    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+26-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:16:5-76
+26-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:16:22-73
+27    <uses-permission
+27-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:17:5-19:58
+28        android:name="android.permission.BLUETOOTH_SCAN"
+28-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:18:9-57
+29        android:usesPermissionFlags="neverForLocation" />
+29-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:19:9-55
+30
+31    <!-- Device discovery on Android 11 and older requires location; Wi-Fi Direct on Android 12 and older too -->
+32    <uses-permission
+32-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:22:5-106
+33        android:name="android.permission.ACCESS_FINE_LOCATION"
+33-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:22:22-76
+34        android:maxSdkVersion="32" />
+34-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:22:77-103
+35
+36    <!-- Wi-Fi Direct -->
+37    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+37-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:25:5-76
+37-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:25:22-73
+38    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+38-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:26:5-76
+38-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:26:22-73
+39    <uses-permission
+39-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:27:5-29:58
+40        android:name="android.permission.NEARBY_WIFI_DEVICES"
+40-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:28:9-62
+41        android:usesPermissionFlags="neverForLocation" />
+41-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:29:9-55
+42
+43    <!-- Foreground service while a communication session is active -->
+44    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+44-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:32:5-77
+44-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:32:22-74
+45    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+45-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:33:5-88
+45-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:33:22-85
+46    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+46-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:34:5-94
+46-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:34:22-91
+47    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+47-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:35:5-77
+47-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:35:22-74
+48
+49    <uses-feature
+49-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:37:5-89
+50        android:name="android.hardware.microphone"
+50-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:37:19-61
+51        android:required="false" />
+51-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:37:62-86
+52    <uses-feature
+52-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:38:5-88
+53        android:name="android.hardware.bluetooth"
+53-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:38:19-60
+54        android:required="false" />
+54-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:38:61-85
+55    <uses-feature
+55-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:39:5-90
+56        android:name="android.hardware.wifi.direct"
+56-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:39:19-62
+57        android:required="false" />
+57-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:39:63-87
+58    <uses-feature
+58-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:40:5-87
+59        android:name="android.hardware.usb.host"
+59-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:40:19-59
+60        android:required="false" />
+60-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:40:60-84
+61
+62    <permission
+62-->[androidx.core:core:1.13.1] /home/user/.gradle/caches/transforms-4/8e0a0bff2d388b6446750efdf4a5758f/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+63        android:name="com.talkiwalki.hybrid.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+63-->[androidx.core:core:1.13.1] /home/user/.gradle/caches/transforms-4/8e0a0bff2d388b6446750efdf4a5758f/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+64        android:protectionLevel="signature" />
+64-->[androidx.core:core:1.13.1] /home/user/.gradle/caches/transforms-4/8e0a0bff2d388b6446750efdf4a5758f/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+65
+66    <uses-permission android:name="com.talkiwalki.hybrid.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+66-->[androidx.core:core:1.13.1] /home/user/.gradle/caches/transforms-4/8e0a0bff2d388b6446750efdf4a5758f/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+66-->[androidx.core:core:1.13.1] /home/user/.gradle/caches/transforms-4/8e0a0bff2d388b6446750efdf4a5758f/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+67
+68    <application
+68-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:42:5-69:19
+69        android:name="com.talkiwalki.hybrid.TalkiApp"
+69-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:43:9-33
+70        android:allowBackup="false"
+70-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:44:9-36
+71        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+71-->[androidx.core:core:1.13.1] /home/user/.gradle/caches/transforms-4/8e0a0bff2d388b6446750efdf4a5758f/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+72        android:debuggable="true"
+73        android:extractNativeLibs="false"
+74        android:icon="@mipmap/ic_launcher"
+74-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:45:9-43
+75        android:label="@string/app_name"
+75-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:47:9-41
+76        android:networkSecurityConfig="@xml/network_security_config"
+76-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:48:9-69
+77        android:roundIcon="@mipmap/ic_launcher"
+77-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:46:9-48
+78        android:supportsRtl="true"
+78-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:49:9-35
+79        android:theme="@style/Theme.TalkiWalki" >
+79-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:50:9-48
+80        <activity
+80-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:53:9-63:20
+81            android:name="com.talkiwalki.hybrid.MainActivity"
+81-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:54:13-41
+82            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|locale|layoutDirection|uiMode"
+82-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:56:13-136
+83            android:exported="true"
+83-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:55:13-36
+84            android:launchMode="singleTask"
+84-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:57:13-44
+85            android:windowSoftInputMode="adjustResize" >
+85-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:58:13-55
+86            <intent-filter>
+86-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:59:13-62:29
+87                <action android:name="android.intent.action.MAIN" />
+87-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:60:17-69
+87-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:60:25-66
+88
+89                <category android:name="android.intent.category.LAUNCHER" />
+89-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:61:17-77
+89-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:61:27-74
+90            </intent-filter>
+91        </activity>
+92
+93        <service
+93-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:65:9-68:74
+94            android:name="com.talkiwalki.hybrid.service.ForegroundAudioService"
+94-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:66:13-59
+95            android:exported="false"
+95-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:67:13-37
+96            android:foregroundServiceType="microphone|connectedDevice" />
+96-->/app/talkiwalki-hybrid/app/src/main/AndroidManifest.xml:68:13-71
+97
+98        <provider
+98-->[androidx.emoji2:emoji2:1.3.0] /home/user/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+99            android:name="androidx.startup.InitializationProvider"
+99-->[androidx.emoji2:emoji2:1.3.0] /home/user/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+100            android:authorities="com.talkiwalki.hybrid.debug.androidx-startup"
+100-->[androidx.emoji2:emoji2:1.3.0] /home/user/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+101            android:exported="false" >
+101-->[androidx.emoji2:emoji2:1.3.0] /home/user/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+102            <meta-data
+102-->[androidx.emoji2:emoji2:1.3.0] /home/user/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+103                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+103-->[androidx.emoji2:emoji2:1.3.0] /home/user/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+104                android:value="androidx.startup" />
+104-->[androidx.emoji2:emoji2:1.3.0] /home/user/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+105            <meta-data
+105-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/user/.gradle/caches/transforms-4/44d9374c2fc79a1ce870385ec114cea5/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+106                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+106-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/user/.gradle/caches/transforms-4/44d9374c2fc79a1ce870385ec114cea5/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+107                android:value="androidx.startup" />
+107-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/user/.gradle/caches/transforms-4/44d9374c2fc79a1ce870385ec114cea5/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+108            <meta-data
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+109                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+110                android:value="androidx.startup" />
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+111        </provider>
+112
+113        <receiver
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+114            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+114-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+115            android:directBootAware="false"
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+116            android:enabled="true"
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+117            android:exported="true"
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+118            android:permission="android.permission.DUMP" >
+118-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+119            <intent-filter>
+119-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+120                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+121            </intent-filter>
+122            <intent-filter>
+122-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+123                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+123-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+123-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+124            </intent-filter>
+125            <intent-filter>
+125-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+126                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+127            </intent-filter>
+128            <intent-filter>
+128-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+129                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+129-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+129-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/user/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+130            </intent-filter>
+131        </receiver>
+132    </application>
+133
+134</manifest>

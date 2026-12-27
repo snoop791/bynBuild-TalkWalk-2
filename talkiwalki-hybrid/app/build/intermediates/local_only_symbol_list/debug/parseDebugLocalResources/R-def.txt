@@ -1,0 +1,15 @@
+R_DEF: Internal format may change without notice
+local
+color tw_bg
+color tw_icon_bg
+drawable ic_launcher_foreground
+drawable ic_stat_ptt
+mipmap ic_launcher
+string app_name
+string notif_action_disconnect
+string notif_channel_desc
+string notif_channel_name
+string notif_text_default
+string notif_title
+style Theme.TalkiWalki
+xml network_security_config

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.talkiwalki.hybrid.AudioLevelTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-27T19:49:36" hostname="e2b.local" time="0.003">
+  <properties/>
+  <testcase name="silenceHasZeroLevel" classname="com.talkiwalki.hybrid.AudioLevelTest" time="0.002"/>
+  <testcase name="loudSignalHasHighLevel" classname="com.talkiwalki.hybrid.AudioLevelTest" time="0.0"/>
+  <testcase name="frameSizeMatches20msAt16kHz" classname="com.talkiwalki.hybrid.AudioLevelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

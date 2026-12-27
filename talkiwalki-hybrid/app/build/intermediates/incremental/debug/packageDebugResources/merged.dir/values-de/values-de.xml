@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_action_disconnect">Trennen</string>
+    <string name="notif_channel_desc">Wird angezeigt, solange eine TalkiWalki-Sitzung aktiv ist</string>
+    <string name="notif_channel_name">Aktive Kommunikation</string>
+    <string name="notif_text_default">Kommunikationssitzung läuft</string>
+    <string name="notif_title">TalkiWalki aktiv</string>
+</resources>

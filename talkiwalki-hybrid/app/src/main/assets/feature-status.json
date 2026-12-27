@@ -1,0 +1,14 @@
+[
+  { "id": "ci-build", "status": ["IMPLEMENTIERT", "GETESTET"] },
+  { "id": "audio-engine", "status": ["IMPLEMENTIERT", "GERAETEABHAENGIG"] },
+  { "id": "ptt", "status": ["IMPLEMENTIERT", "GERAETEABHAENGIG"] },
+  { "id": "offline-bluetooth", "status": ["IMPLEMENTIERT", "GERAETEABHAENGIG"] },
+  { "id": "offline-wifidirect", "status": ["IMPLEMENTIERT", "GERAETEABHAENGIG"] },
+  { "id": "online-backend", "status": ["IMPLEMENTIERT", "GETESTET", "BACKEND_ERFORDERLICH"] },
+  { "id": "online-webrtc", "status": ["IMPLEMENTIERT", "BACKEND_ERFORDERLICH"] },
+  { "id": "radio-discovery", "status": ["IMPLEMENTIERT", "GERAETEABHAENGIG"] },
+  { "id": "radio-connect", "status": ["NOCH_NICHT_IMPLEMENTIERT"] },
+  { "id": "service", "status": ["IMPLEMENTIERT", "GERAETEABHAENGIG"] },
+  { "id": "i18n", "status": ["IMPLEMENTIERT", "GETESTET"] },
+  { "id": "bridge-security", "status": ["IMPLEMENTIERT", "GETESTET"] }
+]

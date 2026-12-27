@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tw_bg">#0B1020</color>
+    <color name="tw_icon_bg">#111A33</color>
+    <style name="Theme.TalkiWalki" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/tw_bg</item>
+        <item name="android:statusBarColor">@color/tw_bg</item>
+        <item name="android:navigationBarColor">@color/tw_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

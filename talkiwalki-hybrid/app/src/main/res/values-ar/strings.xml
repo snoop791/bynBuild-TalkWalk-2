@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_name">الاتصال النشط</string>
+    <string name="notif_channel_desc">يظهر أثناء وجود جلسة TalkiWalki نشطة</string>
+    <string name="notif_title">TalkiWalki نشط</string>
+    <string name="notif_text_default">جلسة الاتصال قيد التشغيل</string>
+    <string name="notif_action_disconnect">قطع الاتصال</string>
+</resources>

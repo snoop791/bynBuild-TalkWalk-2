@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TalkiWalki</string>
+    <string name="notif_channel_name">Active communication</string>
+    <string name="notif_channel_desc">Shown while a TalkiWalki session is active</string>
+    <string name="notif_title">TalkiWalki active</string>
+    <string name="notif_text_default">Communication session running</string>
+    <string name="notif_action_disconnect">Disconnect</string>
+</resources>

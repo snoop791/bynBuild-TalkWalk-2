@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0B1020">
+  <title>TalkiWalki</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7 7l10 10-5 4V3l5 4L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9l8-6M8 14h4M8 17h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3v14M12 17a2.5 2.5 0 1 0 0 .01M12 9l4-2v3M12 12l-4-2V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="app" class="app">
+  <header class="topbar" id="topbar" hidden>
+    <button class="icon-btn" id="btn-back" aria-label="Back" data-i18n-aria="nav.back"><svg class="flip-rtl"><use href="#i-back"/></svg></button>
+    <h1 id="title">TalkiWalki</h1>
+    <span class="net-chip" id="net-chip"><i class="dot"></i><span id="net-text"></span></span>
+  </header>
+
+  <main id="screens">
+    <!-- HOME -->
+    <section class="screen" id="screen-home">
+      <div class="hero">
+        <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg></div>
+        <h2 class="brand">Talki<span>Walki</span> <small>Hybrid</small></h2>
+        <p class="muted" data-i18n="home.tagline"></p>
+      </div>
+      <div class="cards">
+        <button class="mode-card" data-go="online">
+          <svg class="mode-icon"><use href="#i-globe"/></svg>
+          <b data-i18n="mode.online"></b><span data-i18n="mode.online.desc"></span>
+          <em class="badge" id="badge-online"></em>
+        </button>
+        <button class="mode-card" data-go="offline">
+          <svg class="mode-icon"><use href="#i-bt"/></svg>
+          <b data-i18n="mode.offline"></b><span data-i18n="mode.offline.desc"></span>
+          <em class="badge" id="badge-offline"></em>
+        </button>
+        <button class="mode-card" data-go="radio">
+          <svg class="mode-icon"><use href="#i-radio"/></svg>
+          <b data-i18n="mode.radio"></b><span data-i18n="mode.radio.desc"></span>
+          <em class="badge" id="badge-radio"></em>
+        </button>
+      </div>
+      <div class="panel statusbar" id="home-status"></div>
+      <nav class="dock">
+        <button data-go="settings"><svg><use href="#i-gear"/></svg><span data-i18n="nav.settings"></span></button>
+        <button data-go="profile"><svg><use href="#i-user"/></svg><span data-i18n="nav.profile"></span></button>
+        <button data-go="status"><svg><use href="#i-pulse"/></svg><span data-i18n="nav.status"></span></button>
+      </nav>
+    </section>
+
+    <!-- ONLINE: AUTH -->
+    <section class="screen" id="screen-online-auth" hidden>
+      <div class="panel">
+        <h3 data-i18n="online.signin"></h3>
+        <p class="muted" id="auth-server-hint"></p>
+        <label class="field" id="auth-server-row"><span data-i18n="settings.server"></span>
+          <input id="auth-server" type="url" inputmode="url" autocomplete="off" placeholder="https://talki.example.org"></label>
+        <label class="field"><span data-i18n="auth.username"></span><input id="auth-user" autocomplete="username" maxlength="24"></label>
+        <label class="field"><span data-i18n="auth.password"></span><input id="auth-pass" type="password" autocomplete="current-password" maxlength="128"></label>
+        <p class="error" id="auth-error" role="alert"></p>
+        <div class="row">
+          <button class="btn primary" id="btn-login" data-i18n="auth.login"></button>
+          <button class="btn" id="btn-register" data-i18n="auth.register"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONLINE: ROOMS -->
+    <section class="screen" id="screen-online-rooms" hidden>
+      <div class="panel">
+        <div class="row between"><h3 data-i18n="rooms.title"></h3><button class="btn small" id="btn-refresh-rooms" data-i18n="common.refresh"></button></div>
+        <ul class="list" id="room-list"></ul>
+        <p class="muted" id="rooms-empty" data-i18n="rooms.empty" hidden></p>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="rooms.create"></h3>
+        <label class="field"><span data-i18n="rooms.name"></span><input id="room-name" maxlength="32"></label>
+        <label class="check"><input type="checkbox" id="room-private"><span data-i18n="rooms.private"></span></label>
+        <label class="field" id="room-pass-row" hidden><span data-i18n="rooms.passcode"></span><input id="room-pass" type="password" maxlength="64"></label>
+        <p class="error" id="room-error" role="alert"></p>
+        <button class="btn primary" id="btn-create-room" data-i18n="rooms.createBtn"></button>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="rooms.joinPrivate"></h3>
+        <label class="field"><span data-i18n="rooms.name"></span><input id="join-name" maxlength="32"></label>
+        <label class="field"><span data-i18n="rooms.passcode"></span><input id="join-pass" type="password" maxlength="64"></label>
+        <button class="btn" id="btn-join-private" data-i18n="rooms.joinBtn"></button>
+      </div>
+    </section>
+
+    <!-- COMMUNICATION (shared by online / bluetooth / wifi direct) -->
+    <section class="screen" id="screen-comm" hidden>
+      <div class="comm">
+        <div class="comm-main">
+          <div class="panel channel">
+            <div>
+              <small class="muted" data-i18n="comm.channel"></small>
+              <h3 id="comm-channel">-</h3>
+            </div>
+            <span class="pill" id="comm-conn"></span>
+          </div>
+          <div class="indicators">
+            <div class="ind" id="ind-mic"><svg><use href="#i-mic"/></svg><span id="ind-mic-text"></span></div>
+            <div class="ind" id="ind-rx"><i class="dot"></i><span id="ind-rx-text"></span></div>
+            <div class="ind" id="ind-q"><i class="dot"></i><span id="ind-q-text"></span></div>
+          </div>
+          <div class="ptt-wrap">
+            <button id="ptt" class="ptt" disabled aria-pressed="false">
+              <span class="ptt-glow"></span>
+              <svg><use href="#i-mic"/></svg>
+              <span class="ptt-label" id="ptt-label"></span>
+            </button>
+          </div>
+          <div class="meter" aria-hidden="true"><i id="meter-fill"></i></div>
+          <p class="error center" id="comm-error" role="alert"></p>
+          <p class="muted center small" data-i18n="comm.pttHint"></p>
+        </div>
+        <aside class="panel comm-side">
+          <h3 data-i18n="comm.participants"></h3>
+          <ul class="list" id="participants"></ul>
+          <button class="btn danger" id="btn-leave" data-i18n="comm.leave"></button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- OFFLINE -->
+    <section class="screen" id="screen-offline" hidden>
+      <div class="tabs" id="offline-tabs">
+        <button class="tab active" data-transport="bluetooth">Bluetooth</button>
+        <button class="tab" data-transport="wifidirect">Wi-Fi Direct</button>
+      </div>
+      <div class="panel" id="offline-native-only" hidden>
+        <p data-i18n="native.only"></p>
+      </div>
+      <div id="offline-body">
+        <div class="panel">
+          <div class="row between"><h3 id="off-title"></h3><span class="pill" id="off-state"></span></div>
+          <p class="muted" id="off-note"></p>
+          <p class="error" id="off-error" role="alert"></p>
+          <div class="row wrap">
+            <button class="btn" id="off-perm" data-i18n="perm.grant" hidden></button>
+            <button class="btn" id="off-listen" data-i18n="offline.listen"></button>
+            <button class="btn primary" id="off-scan" data-i18n="offline.scan"></button>
+            <button class="btn" id="off-last" hidden></button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="offline.devices"></h3>
+          <ul class="list" id="off-devices"></ul>
+          <p class="muted" id="off-empty" data-i18n="offline.noDevices"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RADIOS -->
+    <section class="screen" id="screen-radio" hidden>
+      <div class="panel warn">
+        <h3 data-i18n="radio.honestTitle"></h3>
+        <p data-i18n="radio.honest"></p>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="radio.supported"></h3>
+        <ul class="list" id="radio-profiles"></ul>
+        <p class="muted" id="radio-profiles-empty" data-i18n="radio.noProfiles"></p>
+      </div>
+      <div class="panel">
+        <div class="row between"><h3 data-i18n="radio.devices"></h3><button class="btn small primary" id="radio-scan" data-i18n="radio.scan"></button></div>
+        <p class="muted" id="radio-native-only" data-i18n="native.only" hidden></p>
+        <ul class="list" id="radio-devices"></ul>
+        <p class="muted" id="radio-empty" data-i18n="radio.noDevices"></p>
+      </div>
+      <div class="panel" id="radio-diag-panel" hidden>
+        <h3 data-i18n="radio.diag"></h3>
+        <pre class="log" id="radio-diag"></pre>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="screen" id="screen-settings" hidden>
+      <div class="panel">
+        <label class="field"><span data-i18n="settings.language"></span><select id="set-lang"></select></label>
+        <label class="field"><span data-i18n="settings.displayName"></span><input id="set-name" maxlength="32"></label>
+        <label class="field" id="set-server-row"><span data-i18n="settings.server"></span>
+          <input id="set-server" type="url" inputmode="url" placeholder="https://talki.example.org"></label>
+        <p class="error" id="set-error" role="alert"></p>
+        <div class="row wrap">
+          <button class="btn primary" id="set-save" data-i18n="common.save"></button>
+          <button class="btn" id="set-check" data-i18n="settings.checkBackend"></button>
+        </div>
+        <p class="muted" id="set-result"></p>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="settings.permissions"></h3>
+        <ul class="list" id="perm-list"></ul>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="screen" id="screen-profile" hidden>
+      <div class="panel center">
+        <div class="avatar" id="profile-avatar">?</div>
+        <h3 id="profile-name"></h3>
+        <p class="muted" id="profile-server"></p>
+        <button class="btn danger" id="btn-logout" data-i18n="auth.logout"></button>
+        <button class="btn primary" id="btn-profile-login" data-i18n="online.signin" hidden></button>
+      </div>
+    </section>
+
+    <!-- STATUS / DIAGNOSTICS -->
+    <section class="screen" id="screen-status" hidden>
+      <div class="panel">
+        <h3 data-i18n="status.features"></h3>
+        <p class="muted small" data-i18n="status.legend"></p>
+        <ul class="list" id="feature-list"></ul>
+      </div>
+      <div class="panel">
+        <div class="row between"><h3 data-i18n="status.diagnostics"></h3><button class="btn small" id="diag-refresh" data-i18n="common.refresh"></button></div>
+        <pre class="log" id="diag-log"></pre>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ptt.js"></script>
+<script src="js/online.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
